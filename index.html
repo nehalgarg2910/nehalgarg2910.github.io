@@ -431,7 +431,7 @@ const ui=[
  {t:'Bharti AXA',s:'Mobile app · Application tracker',c:'bharti',imgs:['bharti','bharti-full'],d:'An application tracker for life insurance customers: enter a proposal number and follow every step, from quote to policy, upload documents and download policy papers. Built on Open Sans with Bharti AXA blue and red.'},
  {t:'Max Life Insurance',s:'Mobile UI · Plan calculator',c:'maxlife',imgs:['maxlife-full'],d:'A benefit calculator for a savings plan: choose a variant, age, policy term and premium and see what you get. Gotham type, navy and orange from the brand.'},
  {t:'Aurora50',s:'Website · Inclusion platform',c:'aurora',imgs:['aurora'],d:'A website for a platform that drives growth and innovation through inclusion.'},
- {t:'ESL Steel',s:'Website · Corporate',c:'esl',imgs:['esl'],d:'A corporate website for ESL Steel Limited, a Vedanta group company.'},
+ {t:'ESL Steel',s:'Website · Corporate',c:'esl',imgs:['esl-1-about:1065','esl-2-wireframes:1156','esl-3-designs:425','esl-4-pages:803'],d:'A corporate website for ESL Steel Limited, part of the Vedanta group: a greenfield, integrated steel plant in Bokaro, Jharkhand, making pig iron, billets, TMT bars, wire rods and ductile iron pipes. Wireframes, type, colours and final pages.'},
  {t:'The Udaiti Foundation',s:'Website · Non-profit',c:'udaiti',imgs:['udaiti'],d:'A website for a foundation working to bring more women into the workforce.'},
  {t:'ROMS identity',s:'Logo · Brand · Launch',c:'logo-helmet',go:'#roms-brand'}
 ];
@@ -441,7 +441,7 @@ const dlg=document.getElementById('dlg'),dt=document.getElementById('dt'),db=doc
 const open=(t,html)=>{dt.textContent=t;db.innerHTML=html;db.scrollTop=0;dlg.showModal();dlg.scrollTop=0};
 g.addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;const p=ui[b.dataset.i];
  if(p.go){location.hash=p.go.slice(1);return}
- open(p.t,`<p>${esc(p.s)}</p><p>${esc(p.d)}</p>${p.imgs.map(n=>`<img src="assets/${n}.jpg" alt="${esc(p.t)}">`).join('')}`)});
+ open(p.t,`<p>${esc(p.s)}</p><p>${esc(p.d)}</p>${p.imgs.map(n=>{const[f,w]=n.split(':');return `<img src="assets/${f}.jpg" alt="${esc(p.t)}"${w?` style="max-width:${w}px;margin-inline:auto"`:''}>`}).join('')}`)});
 document.getElementById('dx').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
