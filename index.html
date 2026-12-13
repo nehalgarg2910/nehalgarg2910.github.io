@@ -78,6 +78,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offse
 .hero h1 .car{display:inline-block;width:.06em;height:.8em;background:var(--acc);margin-left:.04em;vertical-align:-.04em;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
 .hero .intro{font-size:clamp(19px,1.7vw,23px);line-height:1.45;max-width:34ch}
+.nw{white-space:nowrap}
+.dbr{display:none}
+@media(min-width:900px){.hero .intro{max-width:none}.dbr{display:inline}.hero .intro .l2{white-space:nowrap}}
 .rot{display:inline-block;color:var(--acc);font-weight:500;transition:opacity .35s,transform .35s}
 .rot.out{opacity:0;transform:translateY(-.4em)}
 .hero .ctas{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
@@ -120,7 +123,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offse
     <div>
       <span class="lbl rise" style="--i:0">UI/UX designer · Delhi NCR, India</span>
       <h1 style="margin-top:20px"><span class="ln"><span>Nehal</span></span><span class="ln"><span>Garg<span class="car"></span></span></span></h1>
-      <p class="intro rise" style="--i:1">I design calm, simple products for people who use them at work, from <span class="rot" id="rot">mining sites</span>.</p>
+      <p class="intro rise" style="--i:1">I design calm, simple products for people <br class="dbr"><span class="l2">who use them at work, from <span class="nw"><span class="rot" id="rot">mining sites</span>.</span></span></p>
       <div class="ctas rise" style="--i:2"><a class="btn" href="#work">Selected work ↓</a><a class="lnk" href="resume.pdf" target="_blank" rel="noopener">View resume ↗</a></div>
     </div>
     <figure class="rise" style="--i:1"><img src="assets/nehal-portrait.jpg" alt="Nehal Garg"><span class="chip c1"><b>30+</b> modules designed</span><span class="chip c2">Delhi NCR</span><figcaption class="lbl">5.5+ years in design</figcaption></figure>
