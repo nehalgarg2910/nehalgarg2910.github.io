@@ -27,7 +27,7 @@ h2{font-size:clamp(44px,7vw,104px)}
 h3{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.02em;line-height:1.05}
 p{margin:0 0 14px;max-width:62ch}
 .wrap{max-width:1240px;margin:0 auto;position:relative;z-index:1}
-.band{position:relative;overflow:hidden;padding-block:clamp(64px,9vw,140px);padding-inline:max(4vw,20px)}
+.band{position:relative;overflow:clip;padding-block:clamp(64px,9vw,140px);padding-inline:max(4vw,20px)}
 .dark{background:var(--b);color:#f4f4f6;--line:#26262b;--g:#9a9aa3}
 .lbl{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--g)}
 .mute{color:var(--g)}
@@ -220,18 +220,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offse
   <div class="head"><h2>Experience</h2><p class="mute">5.5+ years across product, web and brand. Each role added a layer.</p></div>
   <div class="xp">
     <ol class="tl" id="tl"><span class="fill" id="fill"></span>
-      <li data-y="2026" data-c="Lume Creative"><div class="co">Lume Creative</div><div class="meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>UI/UX Designer</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Dec 2025 – Dec 2026</span></div>
-        <ul><li>Audit client websites, find where users drop off and redesign the flows.</li><li>15+ clients across dental, healthcare, real estate, car perfume and growth advisory.</li></ul>
-        <div class="tags"><i>UX audits</i><i>Web design</i><i>Healthcare</i></div></li>
-      <li data-y="2024" data-c="Strong Moments Technologies"><div class="co">Strong Moments Technologies</div><div class="meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>UI/UX Designer</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Mar 2024 – Oct 2025</span></div>
-        <ul><li>Designed 30+ modules of ROMS, a live mining operations system on mobile and cloud.</li><li>Moved 500+ operators from paper to the app; led user research, personas and testing.</li><li>Built the ROMS identity, launch posters, printed guide and illustration set.</li></ul>
-        <div class="tags"><i>Product design</i><i>Research</i><i>Design system</i><i>Brand</i></div></li>
-      <li data-y="2022" data-c="Hashtag Orange"><div class="co">Hashtag Orange</div><div class="meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Junior Art Director</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Jan 2022 – Dec 2023</span></div>
-        <ul><li>Led website design from wireframes to prototypes for Bharti AXA, Max Life, ESL Steel and more.</li><li>Delivered 40+ print and digital campaigns for GMR Hyderabad Airport, LPU Online and rock.it.</li></ul>
-        <div class="tags"><i>Web design</i><i>Art direction</i><i>Campaigns</i></div></li>
-      <li data-y="2021" data-c="SBCA"><div class="co">SBCA</div><div class="meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Graphic Designer</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Jun 2021 – Dec 2021</span></div>
-        <ul><li>Logos, brochures, website graphics and social creatives.</li></ul>
-        <div class="tags"><i>Branding</i><i>Print</i></div></li>
+      <li data-y="2026" data-c="Lume Creative"><div class="co">Lume Creative</div><div class="meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>UI/UX Designer</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Dec 2025 – Dec 2026</span></div><div class="tags"><i>Dental</i><i>Healthcare</i><i>Real estate</i><i>Car perfume</i><i>Growth advisory</i></div></li>
+      <li data-y="2024" data-c="Strong Moments Technologies"><div class="co">Strong Moments Technologies</div><div class="meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>UI/UX Designer</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Mar 2024 – Oct 2025</span></div><div class="tags"><i>Mining</i><i>Kids education</i><i>Health</i></div></li>
+      <li data-y="2022" data-c="Hashtag Orange"><div class="co">Hashtag Orange</div><div class="meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Junior Art Director</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Jan 2022 – Dec 2023</span></div><div class="tags"><i>Aviation</i><i>Insurance</i><i>Steel</i><i>Education</i><i>Real estate</i><i>Fitness</i><i>Food</i></div></li>
+      <li data-y="2021" data-c="SBCA"><div class="co">SBCA</div><div class="meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Graphic Designer</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Jun 2021 – Dec 2021</span></div><div class="tags"><i>Digital marketing</i><i>SEO</i></div></li>
       <li data-y="2019" data-c="YMCA University"><div class="co">YMCA University</div><div class="meta"><span><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg>B.Sc. Animation &amp; Multimedia</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2019 – 2022</span></div></li>
     </ol>
     <div class="yr" aria-hidden="true"><b id="yr">2025</b><span id="yrc">Lume Creative</span></div>
@@ -410,10 +402,11 @@ dialog::backdrop{background:rgba(5,5,8,.82);backdrop-filter:blur(4px)}
 .dh b{font-family:"Inter Tight",sans-serif;font-weight:500;text-transform:uppercase}
 .dh button{width:44px;height:44px;border:1px solid #33333a;background:none;color:#fff;font-size:20px;cursor:pointer}
 .db{padding:20px;display:grid;gap:16px}
+.db>p{margin-left:max(0px,calc((100% - 1000px)/2))!important}
 .db p{color:#9a9aa3;margin:0}
 .db img{width:100%;background:#fff}
 .db .col{display:flex;flex-direction:column;gap:0;width:min(100%,1000px);margin:12px auto 0}
-.db .col img{width:100%;height:auto;display:block}
+.db .col img{width:100%;height:auto;display:block;background:none}
 </style>
 <footer class="band foot" id="contact"><span class="glow"></span><div class="wrap">
   <span class="lbl">Contact</span>
