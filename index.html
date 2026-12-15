@@ -196,9 +196,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offse
 <style>
 .xp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:start}
 .tl{list-style:none;margin:0;padding:0 0 0 34px;position:relative}
-.tl::before{content:"";position:absolute;left:6px;top:8px;height:var(--lh,calc(100% - 16px));width:1px;background:#2a2a30}
+.tl::before{content:"";position:absolute;left:6px;top:15.5px;height:var(--lh,calc(100% - 24px));width:1px;background:#2a2a30}
 .tl>li:last-of-type{padding-bottom:0}
-.tl .fill{position:absolute;left:6px;top:8px;width:1px;height:0;background:#cfc3ff;transition:height .2s linear}
+.tl .fill{position:absolute;left:6px;top:15.5px;width:1px;height:0;background:#cfc3ff;transition:height .2s linear}
 .tl li{position:relative;padding:0 0 44px;opacity:.45;transition:opacity .4s}
 .tl li.on{opacity:1}
 .tl li::before{content:"";box-sizing:border-box;position:absolute;left:-34px;top:9px;width:13px;height:13px;border-radius:50%;background:#0b0b0c;border:1px solid #55555e;transition:all .4s}
@@ -396,9 +396,9 @@ body.cs-open .nav .btn{background:#fff;color:#0b0b0c}
 .foot h2{font-size:clamp(52px,10vw,160px);letter-spacing:-.05em;line-height:.88}
 .foot .mail{display:inline-block;font-family:"Inter Tight",sans-serif;font-size:clamp(22px,3vw,40px);letter-spacing:-.02em;text-decoration:none;margin-top:40px;transition:color .2s}
 .foot .mail:hover{color:#b79cff}
-.mailrow{display:flex;align-items:center;gap:12px;margin-top:40px;flex-wrap:wrap}
+.mailrow{display:flex;align-items:center;gap:0;margin-top:40px;flex-wrap:wrap}
 .foot .mailrow .mail{margin-top:0}
-.cp{width:32px;height:32px;display:grid;place-items:center;background:none;border:0;padding:0;color:#9a9aa3;cursor:pointer;transition:color .2s}
+.cp{width:32px;height:32px;display:grid;place-items:center;background:none;border:0;padding:0;color:#9a9aa3;cursor:pointer;transition:color .2s;position:relative;top:4px;left:5px}
 .cp:hover{color:#f4f4f6}
 .cp svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .cp.ok{color:#b79cff}
@@ -478,7 +478,7 @@ if(fine){const st=new Map();
 
 /* experience timeline fills while scrolling; steps light up */
 const tl=document.getElementById('tl'),fill=document.getElementById('fill');
-const onScroll=()=>{const r=tl.getBoundingClientRect(),vh=innerHeight;const last=tl.querySelector(':scope>li:last-of-type');const lh=tl.offsetParent&&last?Math.max(0,last.offsetTop+7.5):r.height-16;tl.style.setProperty('--lh',lh+'px');const p=Math.min(1,Math.max(0,(vh*.6-r.top)/(lh+8)));fill.style.height=(p*lh)+'px';
+const onScroll=()=>{const r=tl.getBoundingClientRect(),vh=innerHeight;const last=tl.querySelector(':scope>li:last-of-type');const lh=tl.offsetParent&&last?Math.max(0,last.offsetTop):r.height-24;tl.style.setProperty('--lh',lh+'px');const p=Math.min(1,Math.max(0,(vh*.6-r.top)/(lh+15.5)));fill.style.height=(p*lh)+'px';
  let cur=null;tl.querySelectorAll(':scope>li').forEach(li=>{const on=li.getBoundingClientRect().top<vh*.6;li.classList.toggle('on',on);if(on)cur=li});const y=document.getElementById('yr');if(cur&&y&&y.textContent!==cur.dataset.y){y.textContent=cur.dataset.y;document.getElementById('yrc').textContent=cur.dataset.c}else if(!cur&&y){y.textContent='2026';document.getElementById('yrc').textContent='Lume Creative'}
  document.querySelectorAll('.cs.on [data-steps]').forEach(ol=>ol.querySelectorAll('li').forEach(li=>li.classList.toggle('on',li.getBoundingClientRect().top<vh*.7)))};
 addEventListener('scroll',onScroll,{passive:true});
