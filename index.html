@@ -239,14 +239,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offse
 </div></section>
 
 <style>
-.brands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
-.brands button{border:0;padding:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
-.brands .im{aspect-ratio:1;overflow:hidden;background:#f1f1f4}
-.brands img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.brands button:hover img{transform:scale(1.05)}
-.brands h4{font-family:"Inter Tight",sans-serif;font-weight:500;font-size:19px;text-transform:uppercase;margin:14px 0 2px}
-.brands span{font-size:14px;color:var(--g)}
-@media(max-width:860px){.brands{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cr{margin:clamp(36px,5vw,64px) calc(-1*max(4vw,20px)) 0;overflow:hidden}
+.cr-t{display:flex;gap:clamp(12px,1.4vw,20px);width:max-content;animation:crm 80s linear infinite;will-change:transform}
+.cr:hover .cr-t{animation-play-state:paused}
+.cr-t img{width:clamp(230px,26vw,380px);aspect-ratio:1;object-fit:cover;border-radius:clamp(16px,2vw,26px);display:block;background:#ececf1;user-select:none;-webkit-user-drag:none}
+@keyframes crm{to{transform:translateX(calc(-50% - clamp(12px,1.4vw,20px)/2))}}
+@media(prefers-reduced-motion:reduce){.cr{overflow-x:auto}.cr-t{animation:none}}
 .dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .dg img{width:100%}
 .posts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -258,9 +256,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offse
 @media(max-width:760px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="band" id="social"><span class="glow"></span><div class="wrap">
-  <div class="head"><h2>Brand &amp;<br>social</h2><p class="mute">Campaigns, topicals and launches from my agency years at Hashtag Orange. Open any brand to see every piece.</p></div>
-  <div class="brands" id="brands"></div>
-</div></section>
+  <div class="head"><h2>Brand &amp;<br>social</h2><p class="mute">Campaigns, topicals and launches for airports, real estate, education and more, from my agency years at Hashtag Orange.</p></div>
+  </div>
+  <div class="cr" aria-label="Brand and social posts"><div class="cr-t" id="crt"></div></div>
+</section>
 </main>
 
 <style>
@@ -444,21 +443,9 @@ g.addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;co
 document.getElementById('dx').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
-const brands=[
- {t:'Hyderabad Airport',s:'Social posts · Safety & contests',c:'hyd-1',long:['b-hyd']},
- {t:'Hyderabad Airport',s:'Route promotions · 40+ posts',c:'c-route',long:['b-route']},
- {t:'Hyderabad Airport',s:'Airline anniversaries',c:'b-anniv0',grid:[0,1,2,3,4,5].map(i=>'b-anniv'+i)},
- {t:'Hyderabad Airport',s:'Retail offer posts',c:'c-hydoffer',long:['b-hydoffer']},
- {t:'GMR Aerocity',s:'Real estate & greetings',c:'gmr-1',long:['b-gmr']},
- {t:'LPU Online',s:'Social posts & topicals',c:'lpu-1',long:['b-lpu'],grid:['lpu-1','lpu-2']},
- {t:'rock.it',s:'Activewear social posts',c:'b-rock0',grid:[0,1,2,3,4,5,6,7,8,9,10].map(i=>'b-rock'+i),long:['rockit-banner']},
- {t:'Frogo',s:'Frozen food web banners',c:'c-frogo',long:['b-frogo']},
- {t:'ROMS',s:'Logo, posters & print',c:'logo-helmet',go:'#roms-brand'}];
-const bg=document.getElementById('brands');
-bg.innerHTML=brands.map((b,i)=>`<button type="button" data-i="${i}"><div class="im"><img src="assets/${b.c}.jpg" alt=""></div><h4>${esc(b.t)}</h4><span>${esc(b.s)}</span></button>`).join('');
-bg.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;const b=brands[el.dataset.i];
- if(b.go){location.hash=b.go.slice(1);return}
- open(b.t,`<p>${esc(b.s)} · Agency: Hashtag Orange</p>${b.grid?`<div class="dg">${b.grid.map(n=>`<img src="assets/${n}.jpg" alt="">`).join('')}</div>`:''}${(b.long||[]).map(n=>`<img src="assets/${n}.jpg" alt="">`).join('')}`)});
+const crt=document.getElementById('crt');
+const crh=[7,19,13,15,1,5,3,12,6,8,11,16,2,20,18,4,9,10,21,14,17].map(n=>`<img src="assets/social-${String(n).padStart(2,'0')}.jpg" alt="" draggable="false" loading="lazy">`).join('');
+crt.innerHTML=crh+crh;
 
 const mods=[
  ['Policies & chatbot','Operators on remote sites couldn\'t find policies or get quick answers.','Every policy in one place, plus M2OJ, a chatbot that answers in real time.','roms-chat','chat'],
@@ -505,7 +492,7 @@ addEventListener('scroll',updProg,{passive:true});
 {const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const mt=document.getElementById('mt');mt.innerHTML+=mt.innerHTML;
  // reveal on scroll
- const targets=document.querySelectorAll('.head,.feat,.card,.brands button,.xp,.ch>.wrap,.foot>.wrap,.next,.stats>div');
+ const targets=document.querySelectorAll('.head,.feat,.card,.xp,.ch>.wrap,.foot>.wrap,.next,.stats>div');
  targets.forEach(el=>{el.classList.add('rv');const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));const i=sib.indexOf(el);el.style.transitionDelay=(i%3)*90+'ms'});
  if(!rm&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});targets.forEach(t=>io.observe(t))}
  else targets.forEach(t=>t.classList.add('in'));
