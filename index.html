@@ -189,7 +189,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offse
 @media(max-width:520px){.grid{grid-template-columns:1fr}}
 </style>
 <section class="band" id="projects"><span class="glow"></span><div class="wrap">
-  <div class="head"><h2>More<br>projects</h2><p class="mute">Apps and websites for insurance, industry and social impact. Open any one to see the screens.</p></div>
+  <div class="head"><h2>More<br>projects</h2><p class="mute">Websites for inclusion, industry and social impact. Open any one to see every screen.</p></div>
   <div class="grid" id="ui-grid"></div>
 </div></section>
 
@@ -413,6 +413,8 @@ dialog::backdrop{background:rgba(5,5,8,.82);backdrop-filter:blur(4px)}
 .db{padding:20px;display:grid;gap:16px}
 .db p{color:#9a9aa3;margin:0}
 .db img{width:100%;background:#fff}
+.db .col{display:flex;flex-direction:column;gap:0;width:min(100%,820px);margin:12px auto 0}
+.db .col img{width:100%;height:auto;display:block}
 </style>
 <footer class="band foot" id="contact"><span class="glow"></span><div class="wrap">
   <span class="lbl">Contact</span>
@@ -428,12 +430,9 @@ dialog::backdrop{background:rgba(5,5,8,.82);backdrop-filter:blur(4px)}
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ui=[
- {t:'Bharti AXA',s:'Mobile app · Application tracker',c:'bharti',imgs:['bharti','bharti-full'],d:'An application tracker for life insurance customers: enter a proposal number and follow every step, from quote to policy, upload documents and download policy papers. Built on Open Sans with Bharti AXA blue and red.'},
- {t:'Max Life Insurance',s:'Mobile UI · Plan calculator',c:'maxlife',imgs:['maxlife-full'],d:'A benefit calculator for a savings plan: choose a variant, age, policy term and premium and see what you get. Gotham type, navy and orange from the brand.'},
- {t:'Aurora50',s:'Website · Inclusion platform',c:'aurora',imgs:['aurora'],d:'A website for a platform that drives growth and innovation through inclusion.'},
- {t:'ESL Steel',s:'Website · Corporate',c:'esl',imgs:['esl-1-about:1065','esl-2-wireframes:1156','esl-3-designs:425','esl-4-pages:803'],d:'A corporate website for ESL Steel Limited, part of the Vedanta group: a greenfield, integrated steel plant in Bokaro, Jharkhand, making pig iron, billets, TMT bars, wire rods and ductile iron pipes. Wireframes, type, colours and final pages.'},
- {t:'The Udaiti Foundation',s:'Website · Non-profit',c:'udaiti',imgs:['udaiti'],d:'A website for a foundation working to bring more women into the workforce.'},
- {t:'ROMS identity',s:'Logo · Brand · Launch',c:'logo-helmet',go:'#roms-brand'}
+ {t:'Aurora50',s:'Website · Inclusion platform',c:'aurora',imgs:['aurora-1-overview','aurora-2-noora','aurora-3-pages'],d:'A website for Aurora50, a social enterprise building the pipeline of female leaders for the workplace of the future, with NOORA membership, summit and resources pages. Type in Roboto on a deep navy base with a green and blue gradient.'},
+ {t:'ESL Steel',s:'Website · Corporate',c:'esl',imgs:['esl-1-about','esl-2-wireframes','esl-3-designs','esl-4-pages'],d:'A corporate website for ESL Steel Limited, part of the Vedanta group: a greenfield, integrated steel plant in Bokaro, Jharkhand, making pig iron, billets, TMT bars, wire rods and ductile iron pipes. Wireframes, type, colours and final pages.'},
+ {t:'The Udaiti Foundation',s:'Website · Non-profit',c:'udaiti',imgs:['udaiti-1-about','udaiti-2-home','udaiti-3-tools','udaiti-4-frameworks','udaiti-5-pages'],d:'A website for a not-for-profit working on women\'s economic empowerment in India, with a data tracker, tools, frameworks and a company self-assessment survey. Gill Sans on a teal and yellow palette.'}
 ];
 const g=document.getElementById('ui-grid');
 g.innerHTML=ui.map((p,i)=>`<button class="card" type="button" data-i="${i}"><div class="im"><img src="assets/${p.c}.jpg" alt=""></div><h4>${esc(p.t)}<span class="v">View</span></h4><span>${esc(p.s)}</span></button>`).join('');
@@ -441,7 +440,7 @@ const dlg=document.getElementById('dlg'),dt=document.getElementById('dt'),db=doc
 const open=(t,html)=>{dt.textContent=t;db.innerHTML=html;db.scrollTop=0;dlg.showModal();dlg.scrollTop=0};
 g.addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;const p=ui[b.dataset.i];
  if(p.go){location.hash=p.go.slice(1);return}
- open(p.t,`<p>${esc(p.s)}</p><p>${esc(p.d)}</p>${p.imgs.map(n=>{const[f,w]=n.split(':');return `<img src="assets/${f}.jpg" alt="${esc(p.t)}"${w?` style="max-width:${w}px;margin-inline:auto"`:''}>`}).join('')}`)});
+ open(p.t,`<p>${esc(p.s)}</p><p>${esc(p.d)}</p><div class="col">${p.imgs.map(f=>`<img src="assets/${f}.jpg" alt="${esc(p.t)}" loading="lazy">`).join('')}</div>`)});;
 document.getElementById('dx').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
