@@ -432,7 +432,7 @@ const dlg=document.getElementById('dlg'),dt=document.getElementById('dt'),db=doc
 const open=(t,html)=>{dt.textContent=t;db.innerHTML=html;db.scrollTop=0;dlg.showModal();dlg.scrollTop=0};
 g.addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;const p=ui[b.dataset.i];
  if(p.go){location.hash=p.go.slice(1);return}
- open(p.t,`<p>${esc(p.s)}</p><p>${esc(p.d)}</p><div class="col">${p.imgs.map(f=>`<img src="assets/${f}.jpg" alt="${esc(p.t)}" loading="lazy">`).join('')}</div>`)});;
+ open(p.t,`<p>${esc(p.s)}</p><p>${esc(p.d)}</p><div class="col">${p.imgs.map(f=>`<img src="assets/${f}.jpg?v=2" alt="${esc(p.t)}" loading="lazy">`).join('')}</div>`)});;
 document.getElementById('dx').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
