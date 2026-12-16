@@ -374,8 +374,8 @@ body.cs-open .nav .btn{background:#fff;color:#0b0b0c}
     <div class="gal2">
       <img class="f" src="assets/logo-formula.jpg" alt="Letter r plus steering wheel equals logo">
       <img src="assets/logo-grid.jpg" alt="Logo construction grid"><img src="assets/logo-helmet.jpg" alt="Logo on a hard hat">
-      <img class="f" src="assets/roms-posters.jpg" alt="Launch posters">
-      <img src="assets/roms-guide.jpg" alt="Printed user guide"><img src="assets/logo-splash.jpg" alt="Splash screen">
+      <img class="f" src="assets/roms-posters.webp" alt="Launch posters">
+      <img src="assets/roms-guide.webp" alt="Printed user guide"><img src="assets/logo-splash.jpg" alt="Splash screen">
     </div>
   </div></section>
   <a class="next" href="#ride-easy"><span class="lbl">Next case study</span><h3>Ride Easy →</h3></a>
@@ -462,13 +462,14 @@ const ui=[
  {t:'ESL Steel',s:'Website · Corporate',c:'esl',imgs:['esl-1-about','esl-2-wireframes','esl-3-designs','esl-4-pages'],d:'A corporate website for ESL Steel Limited, part of the Vedanta group: a greenfield, integrated steel plant in Bokaro, Jharkhand, making pig iron, billets, TMT bars, wire rods and ductile iron pipes. Wireframes, type, colours and final pages.'},
  {t:'The Udaiti Foundation',s:'Website · Non-profit',c:'udaiti',imgs:['udaiti-1-about','udaiti-2-home','udaiti-3-tools','udaiti-4-frameworks','udaiti-5-pages'],d:'A website for a not-for-profit working on women\'s economic empowerment in India, with a data tracker, tools, frameworks and a company self-assessment survey. Gill Sans on a teal and yellow palette.'}
 ];
+const WP=new Set(['roms-chat','roms-leave','roms-ssb']);const ext=n=>WP.has(n)?'webp':'jpg';
 const g=document.getElementById('ui-grid');
 g.innerHTML=ui.map((p,i)=>`<button class="card" type="button" data-i="${i}"><div class="im"><img src="assets/${p.c}.jpg" alt=""></div><h4>${esc(p.t)}<span class="v">View</span></h4><span>${esc(p.s)}</span></button>`).join('');
 const dlg=document.getElementById('dlg'),dt=document.getElementById('dt'),db=document.getElementById('dbody');
 const open=(t,html)=>{dt.textContent=t;db.innerHTML=html;db.scrollTop=0;dlg.showModal();dlg.scrollTop=0};
 g.addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;const p=ui[b.dataset.i];
  if(p.go){location.hash=p.go.slice(1);return}
- open(p.t,`<p>${esc(p.s)}</p><p>${esc(p.d)}</p><div class="col">${p.imgs.map(f=>`<img src="assets/${f}.jpg?v=2" alt="${esc(p.t)}" loading="lazy">`).join('')}</div>`)});;
+ open(p.t,`<p>${esc(p.s)}</p><p>${esc(p.d)}</p><div class="col">${p.imgs.map(f=>`<img src="assets/${f}.${ext(f)}?v=3" alt="${esc(p.t)}" loading="lazy">`).join('')}</div>`)});;
 document.getElementById('dx').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
@@ -487,7 +488,7 @@ const mods=[
 const mt=document.getElementById('mtabs'),mp=document.getElementById('mpanel');
 mt.innerHTML=mods.map((m,i)=>`<button type="button" role="tab" aria-selected="${!i}">${esc(m[0])}</button>`).join('');
 const showMod=i=>{[...mt.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));const m=mods[i];
- mp.innerHTML=`<div class="shot" style="max-height:560px">${m[4]?`<video src="assets/${m[4]}.mp4" autoplay muted loop playsinline></video>`:`<img src="assets/${m[3]}.jpg" alt="${esc(m[0])} screens" style="object-position:top">`}</div><div><h3 style="margin-bottom:22px">${esc(m[0])}</h3><div class="ps"><div><span>Problem</span>${esc(m[1])}</div><div><span>Solution</span>${esc(m[2])}</div></div></div>`};
+ mp.innerHTML=`<div class="shot" style="max-height:560px">${m[4]?`<video src="assets/${m[4]}.mp4" autoplay muted loop playsinline></video>`:`<img src="assets/${m[3]}.${ext(m[3])}" alt="${esc(m[0])} screens" style="object-position:top">`}</div><div><h3 style="margin-bottom:22px">${esc(m[0])}</h3><div class="ps"><div><span>Problem</span>${esc(m[1])}</div><div><span>Solution</span>${esc(m[2])}</div></div></div>`};
 mt.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showMod([...mt.children].indexOf(b))});showMod(0);
 
 const qa=[['Seats','Buses are crowded; finding a seat is rare.','Seat booking in advance'],['Timing','Unpredictable travel times wreck the day.','Live tracking and arrival alerts'],['Payment','Cash is a hassle.','In-app wallet'],['Budget','Daily travel must stay affordable.','Clear fares and passes'],['Schedule','One fixed bus doesn\'t fit everyone.','Several departure times'],['Safety','Women feel unsafe in the evening.','Panic button and trip sharing'],['Lost items','Things left on buses never come back.','Lost and Found']];
