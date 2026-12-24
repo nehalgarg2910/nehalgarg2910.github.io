@@ -141,6 +141,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offse
 .stats b{display:block;font-family:"Inter Tight",sans-serif;font-weight:500;font-size:clamp(40px,5vw,72px);letter-spacing:-.04em;line-height:1}
 @media(max-width:760px){.hero>.wrap:first-of-type{grid-template-columns:1fr}.board{width:84%;max-width:340px;margin:24px auto 28px}.board .k3,.board .s3{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 0}}
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ol" x="-5%" y="-5%" width="110%" height="110%"><feMorphology in="SourceAlpha" operator="erode" radius="1.4" result="e"/><feComposite in="SourceGraphic" in2="e" operator="out"/></filter></svg>
 <header class="band hero" id="top">
   <div class="wrap">
     <div>
@@ -245,7 +246,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offse
 .tl ul{margin:0;padding-left:18px;color:var(--g);font-size:15px}
 .tl ul li{padding:0 0 6px;opacity:1}.tl ul li::before{display:none}
 .yr{position:sticky;top:140px;text-align:right}
-.yr b{display:block;font-family:"Inter Tight",sans-serif;font-weight:500;font-size:clamp(72px,10vw,150px);letter-spacing:-.05em;line-height:.85;color:transparent;-webkit-text-stroke:1.5px #8a8a93;transition:opacity .3s}
+.yr b{display:block;font-family:"Inter Tight",sans-serif;font-weight:500;font-size:clamp(72px,10vw,150px);letter-spacing:-.05em;line-height:.85;color:#8a8a93;filter:url(#ol);transition:opacity .3s}
 .yr span{display:block;margin-top:18px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--g)}
 @media(max-width:860px){.xp{grid-template-columns:1fr}.yr{display:none}}
 </style>
