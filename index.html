@@ -37,9 +37,6 @@ p{margin:0 0 14px;max-width:62ch}
 .dark{background:var(--b);color:#f4f4f6;--line:#26262b;--g:#9a9aa3}
 .lbl{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--g)}
 .mute{color:var(--g)}
-.glow{position:absolute;left:0;top:0;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(closest-side,rgba(139,92,255,.55),rgba(139,92,255,.18) 45%,transparent 72%);filter:blur(10px);opacity:0;transition:opacity .5s;will-change:transform}
-.dark .glow{background:radial-gradient(closest-side,rgba(139,92,255,.6),rgba(109,74,255,.2) 45%,transparent 72%)}
-.band:hover>.glow{opacity:1}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;background:var(--b);color:#fff;text-decoration:none;font-weight:500;text-transform:uppercase;font-size:14px;letter-spacing:.04em;border:0;cursor:pointer;transition:background .2s}
 .btn:hover{background:var(--acc)}
 .dark .btn{background:#fff;color:var(--b)}.dark .btn:hover{background:var(--neon);color:#fff}
@@ -52,13 +49,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offse
 .js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
 }
-@media (prefers-reduced-motion:reduce){.sp{display:none}*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.glow{display:none}}
+@media (prefers-reduced-motion:reduce){.sp{display:none}*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-inline:max(4vw,20px)}
+.nav{position:sticky;top:0;z-index:30;transition:transform .35s cubic-bezier(.2,.7,.2,1);background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-inline:max(4vw,20px)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
 .brand{font-family:"Inter Tight",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:-.01em;text-decoration:none}
 .brand b{color:var(--acc)}
@@ -66,6 +63,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offse
 .nav ul a{text-decoration:none;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--g)}
 .nav ul a:hover{color:var(--b)}
 .nav .btn{min-height:40px;padding:0 18px;font-size:12px}
+.nav.hide{transform:translateY(-101%)}.nav:focus-within{transform:none}
 @media(max-width:760px){.nav ul{display:none}}
 </style>
 <nav class="nav" aria-label="Main"><div class="wrap">
@@ -143,7 +141,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offse
 .stats b{display:block;font-family:"Inter Tight",sans-serif;font-weight:500;font-size:clamp(40px,5vw,72px);letter-spacing:-.04em;line-height:1}
 @media(max-width:760px){.hero>.wrap:nth-child(2){grid-template-columns:1fr}.board{width:84%;max-width:340px;margin:24px auto 28px}.board .k3,.board .s3{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 0}}
 </style>
-<header class="band hero" id="top"><span class="glow"></span>
+<header class="band hero" id="top">
   <div class="wrap">
     <div>
       <span class="lbl rise" style="--i:0">UI/UX designer · Delhi NCR, India</span>
@@ -168,7 +166,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offse
   <div class="wrap stats">
     <div><b data-n="5.5">5.5+</b><span class="lbl">Years in design</span></div>
     <div><b data-n="50">50+</b><span class="lbl">Clients served</span></div>
-    <div><b data-n="10">10+</b><span class="lbl">Industries worked in</span></div>
+    <div><b data-n="10">10+</b><span class="lbl">Industries</span></div>
     <div><b data-n="40">40+</b><span class="lbl">Brand campaigns</span></div>
   </div>
 </header>
@@ -199,7 +197,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offse
 .head p{margin:0;max-width:34ch}
 @media(max-width:820px){.feat{grid-template-columns:1fr}.feat .pic.duo-pic{aspect-ratio:5/4}}
 </style>
-<section class="band dark" id="work"><span class="glow"></span><div class="wrap">
+<section class="band dark" id="work"><div class="wrap">
   <div class="head"><h2>Selected<br>work</h2><p class="mute">Two in-depth case studies, told the way the problems actually unfolded.</p></div>
   <a class="feat" href="#roms">
     <div class="pic"><video src="assets/collage.mp4" autoplay muted loop playsinline poster="assets/roms-hero.jpg"></video></div>
@@ -224,7 +222,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offse
 @media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.grid{grid-template-columns:1fr}}
 </style>
-<section class="band" id="projects"><span class="glow"></span><div class="wrap">
+<section class="band" id="projects"><div class="wrap">
   <div class="head"><h2>More<br>projects</h2><p class="mute">Websites for inclusion, industry and social impact. Open any one to see every screen.</p></div>
   <div class="grid" id="ui-grid"></div>
 </div></section>
@@ -245,8 +243,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offse
 .tl .meta svg{width:16px;height:16px;stroke:#9a9aa3;fill:none;stroke-width:1.6}
 .tl ul{margin:0;padding-left:18px;color:var(--g);font-size:15px}
 .tl ul li{padding:0 0 6px;opacity:1}.tl ul li::before{display:none}
-.tl .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.tl .tags i{font-style:normal;font-size:12px;letter-spacing:.04em;text-transform:uppercase;border:1px solid #33333a;padding:4px 10px;color:#c9c9d1}
 .yr{position:sticky;top:140px;text-align:right}
 .yr b{display:block;font-family:"Inter Tight",sans-serif;font-weight:500;font-size:clamp(72px,10vw,150px);letter-spacing:-.05em;line-height:.85;color:transparent;-webkit-text-stroke:1.5px #8a8a93;transition:opacity .3s}
 .yr span{display:block;margin-top:18px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--g)}
@@ -256,10 +252,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offse
   <div class="head"><h2>Experience</h2><p class="mute">5.5+ years across product, web and brand. Each role added a layer.</p></div>
   <div class="xp">
     <ol class="tl" id="tl"><span class="fill" id="fill"></span>
-      <li data-y="2026" data-c="Lume Creative"><div class="co">Lume Creative</div><div class="meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>UI/UX Designer</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Dec 2025 – Dec 2026</span></div><div class="tags"><i>Dental</i><i>Healthcare</i><i>Real estate</i><i>Car perfume</i><i>Growth advisory</i></div></li>
-      <li data-y="2024" data-c="Strong Moments Technologies"><div class="co">Strong Moments Technologies</div><div class="meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>UI/UX Designer</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Mar 2024 – Oct 2025</span></div><div class="tags"><i>Mining</i><i>Kids education</i><i>Health</i></div></li>
-      <li data-y="2022" data-c="Hashtag Orange"><div class="co">Hashtag Orange</div><div class="meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Junior Art Director</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Jan 2022 – Dec 2023</span></div><div class="tags"><i>Aviation</i><i>Insurance</i><i>Steel</i><i>Education</i><i>Real estate</i><i>Fitness</i><i>Food</i></div></li>
-      <li data-y="2021" data-c="SBCA"><div class="co">SBCA</div><div class="meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Graphic Designer</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Jun 2021 – Dec 2021</span></div><div class="tags"><i>Digital marketing</i><i>SEO</i></div></li>
+      <li data-y="2026" data-c="Lume Creative"><div class="co">Lume Creative</div><div class="meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>UI/UX Designer</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Dec 2025 – Dec 2026</span><span><svg viewBox="0 0 24 24"><path d="M3 21V9l6 3V9l6 3V4h6v17z"/><path d="M3 21h18"/></svg>Healthcare, Real estate &amp; Advisory</span></div></li>
+      <li data-y="2024" data-c="Strong Moments Technologies"><div class="co">Strong Moments Technologies</div><div class="meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>UI/UX Designer</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Mar 2024 – Oct 2025</span><span><svg viewBox="0 0 24 24"><path d="M3 21V9l6 3V9l6 3V4h6v17z"/><path d="M3 21h18"/></svg>Mining, Education &amp; Health</span></div></li>
+      <li data-y="2022" data-c="Hashtag Orange"><div class="co">Hashtag Orange</div><div class="meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Junior Art Director</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Jan 2022 – Dec 2023</span><span><svg viewBox="0 0 24 24"><path d="M3 21V9l6 3V9l6 3V4h6v17z"/><path d="M3 21h18"/></svg>Aviation, Insurance &amp; Education</span></div></li>
+      <li data-y="2021" data-c="SBCA"><div class="co">SBCA</div><div class="meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Graphic Designer</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Jun 2021 – Dec 2021</span><span><svg viewBox="0 0 24 24"><path d="M3 21V9l6 3V9l6 3V4h6v17z"/><path d="M3 21h18"/></svg>Digital marketing</span></div></li>
       <li data-y="2019" data-c="YMCA University"><div class="co">YMCA University</div><div class="meta"><span><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg>B.Sc. Animation &amp; Multimedia</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2019 – 2022</span></div></li>
     </ol>
     <div class="yr" aria-hidden="true"><b id="yr">2025</b><span id="yrc">Lume Creative</span></div>
@@ -283,7 +279,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offse
 .clients{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--g)}
 @media(max-width:760px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="band" id="social"><span class="glow"></span><div class="wrap">
+<section class="band" id="social"><div class="wrap">
   <div class="head"><h2>Brand &amp;<br>social</h2><p class="mute">Campaigns, topicals and launches for airports, real estate, education and more, from my agency years at Hashtag Orange.</p></div>
   </div>
   <div class="cr" aria-label="Brand and social posts"><div class="cr-t" id="crt"></div></div>
@@ -335,23 +331,23 @@ body.cs-open .nav .btn{background:#fff;color:#0b0b0c}
 </style>
 
 <article class="cs" id="roms">
-  <section class="ch" style="min-height:92svh"><span class="glow"></span><div class="wrap">
+  <section class="ch" style="min-height:92svh"><div class="wrap">
     <a class="lnk" href="#work" style="display:inline-block;margin-bottom:36px">← All work</a><br>
     <span class="tag">ROMS · Live product</span>
     <h1 class="big">Taking a mining company <em>off paper.</em></h1>
     <p class="lead">A real-time operations app for RTL Mining and Earthworks in Australia. Operators, managers and field technicians use it on site every day.</p>
     <div class="facts"><div><span class="lbl">Role</span><br>UI/UX designer</div><div><span class="lbl">Company</span><br>Strong Moments</div><div><span class="lbl">Timeline</span><br>Mar 2024 – Oct 2025</div><div><span class="lbl">Scope</span><br>Research, UI, brand</div></div>
   </div></section>
-  <section class="ch"><span class="glow"></span><div class="wrap split">
+  <section class="ch"><div class="wrap split">
     <div><h2 class="big" style="font-size:clamp(36px,5vw,72px)">Every shift ran on <em>paper.</em></h2><p class="lead">Hours, leave, defects and safety checks were written by hand. Data reached managers late, got lost, and was hard to find on remote sites.</p></div>
     <div class="shot" style="aspect-ratio:4/5"><img src="assets/roms-hero.jpg" alt="ROMS sign-in screen" style="object-position:center 65%"></div>
   </div></section>
-  <section class="ch"><span class="glow"></span><div class="wrap split">
+  <section class="ch"><div class="wrap split">
     <div><h2 class="mid">Today, this is what used to happen.</h2>
       <ol class="steps" data-steps><li>An operator finishes a shift and fills a paper timesheet.</li><li>A machine breaks down and the defect is reported verbally.</li><li>Supervisors collect the paper at the end of the week.</li><li>Office staff re-type it, and managers see the data days later.</li></ol></div>
     <div class="shot" style="aspect-ratio:1"><img src="assets/roms-defect.jpg" alt="Plant defect screens" style="object-position:top"></div>
   </div></section>
-  <section class="ch"><span class="glow"></span><div class="wrap">
+  <section class="ch"><div class="wrap">
     <h2 class="mid">Who I designed for, and what they deal with.</h2>
     <div class="trio">
       <div><b>Gloves on</b><p>One free hand, heavy gloves, bright sun. So: large thumb-sized buttons and high-contrast UI (WCAG).</p></div>
@@ -359,16 +355,16 @@ body.cs-open .nav .btn{background:#fff;color:#0b0b0c}
       <div><b>No time</b><p>Work can't stop for an app. So: audio-to-text input and flows that finish in a few taps.</p></div>
     </div>
   </div></section>
-  <section class="ch"><span class="glow"></span><div class="wrap">
+  <section class="ch"><div class="wrap">
     <h2 class="mid">Seven of the 30+ modules I designed.</h2>
     <div class="mtabs" role="tablist" id="mtabs"></div>
     <div class="split" id="mpanel" style="align-items:start"></div>
   </div></section>
-  <section class="ch"><span class="glow"></span><div class="wrap split">
+  <section class="ch"><div class="wrap split">
     <div><h2 class="big" style="font-size:clamp(36px,5vw,72px)">500+ operators, <em>zero paper.</em></h2><p class="lead">Live data now reaches managers the same day. Supervisors approve leave, timesheets and safety checks from their phone, and maintenance hears about defects in minutes.</p></div>
     <div class="shot"><video src="assets/sync.mp4" autoplay muted loop playsinline></video></div>
   </div></section>
-  <section class="ch" id="roms-brand"><span class="glow"></span><div class="wrap">
+  <section class="ch" id="roms-brand"><div class="wrap">
     <h2 class="mid">I also gave it a face: logo, posters and a printed guide.</h2>
     <p class="lead" style="margin-top:0">A friendly lowercase r inside a steering wheel, for guidance and control, in an outback orange gradient.</p>
     <div class="gal2">
@@ -382,34 +378,34 @@ body.cs-open .nav .btn{background:#fff;color:#0b0b0c}
 </article>
 
 <article class="cs" id="ride-easy">
-  <section class="ch" style="min-height:92svh"><span class="glow"></span><div class="wrap">
+  <section class="ch" style="min-height:92svh"><div class="wrap">
     <a class="lnk" href="#work" style="display:inline-block;margin-bottom:36px">← All work</a><br>
     <span class="tag">Ride Easy · Personal project</span>
     <h1 class="big">Making the daily intercity commute <em>predictable.</em></h1>
     <p class="lead">A bus app for people who travel between cities every day for work, with live tracking, seat booking and a built-in wallet.</p>
     <div class="facts"><div><span class="lbl">Type</span><br>Self-initiated</div><div><span class="lbl">Role</span><br>Research, UX, UI</div><div><span class="lbl">Platform</span><br>Mobile app</div><div><span class="lbl">Method</span><br>Design thinking</div></div>
   </div></section>
-  <section class="ch"><span class="glow"></span><div class="wrap split">
+  <section class="ch"><div class="wrap split">
     <div><h2 class="big" style="font-size:clamp(36px,5vw,72px)">Crowded buses. <em>Unknown</em> arrival times.</h2><p class="lead">Commuters between cities like Delhi and Gurgaon lose time and comfort every day, and women feel unsafe on evening rides.</p></div>
     <div class="shot" style="background:#1f1f2b;padding:32px;isolation:isolate"><div class="duo" role="img" aria-label="Ride Easy app screens" style="width:min(100%,380px);margin:0 auto"><b class="l"></b><b class="r"></b></div></div>
   </div></section>
-  <section class="ch"><span class="glow"></span><div class="wrap">
+  <section class="ch"><div class="wrap">
     <h2 class="mid">What seven questions to commuters revealed.</h2>
     <div class="ps" id="qa"></div>
   </div></section>
-  <section class="ch"><span class="glow"></span><div class="wrap">
+  <section class="ch"><div class="wrap">
     <h2 class="mid">Two people I kept in mind.</h2>
     <div class="trio" style="grid-template-columns:repeat(2,minmax(0,1fr))">
       <div><b>Samaira, 28</b><p>Marketing professional, Delhi to Gurgaon daily. Wants a calm commute that feels safe in the evening.</p></div>
       <div><b>Aaditya, 32</b><p>Sales representative travelling between cities. Wants an affordable, reliable ride that fits his schedule.</p></div>
     </div>
   </div></section>
-  <section class="ch"><span class="glow"></span><div class="wrap split">
+  <section class="ch"><div class="wrap split">
     <div><h2 class="mid">The booking flow, in eight steps.</h2>
       <ol class="steps" data-steps><li>Open the app and enter a mobile number</li><li>Verify with OTP</li><li>Add personal details</li><li>Choose pickup and destination</li><li>See bus details on the map</li><li>Pick a seat and time</li><li>Pay from the wallet</li><li>Get confirmation and live tracking</li></ol></div>
     <div class="shot"><img src="assets/re-tracking.jpg" alt="Live tracking screen" style="max-width:340px;margin:0 auto"></div>
   </div></section>
-  <section class="ch"><span class="glow"></span><div class="wrap">
+  <section class="ch"><div class="wrap">
     <h2 class="mid">Final screens, tested with six tasks.</h2>
     <div class="trio" style="grid-template-columns:repeat(4,minmax(0,1fr));border:0;gap:16px">
       <img src="assets/re-home.jpg" alt="Home"><img src="assets/re-confirm.jpg" alt="Confirm ride"><img src="assets/re-tracking.jpg" alt="Tracking"><img src="assets/re-wallet.jpg" alt="Wallet">
@@ -444,7 +440,7 @@ dialog::backdrop{background:rgba(5,5,8,.82);backdrop-filter:blur(4px)}
 .db .col{display:flex;flex-direction:column;gap:0;width:min(100%,1000px);margin:12px auto 0}
 .db .col img{width:100%;height:auto;display:block;background:none}
 </style>
-<footer class="band foot" id="contact"><span class="glow"></span><div class="wrap">
+<footer class="band foot" id="contact"><div class="wrap">
   <span class="lbl">Contact</span>
   <h2 style="margin-top:20px">Let's make<br>something useful.</h2>
   <div class="mailrow"><a class="mail" href="mailto:nehal98garg@gmail.com">nehal98garg@gmail.com</a><button class="cp" id="copy" type="button" aria-label="Copy email address" title="Copy email"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5.5A1.5 1.5 0 0 1 6.5 4H15"/></svg></button></div>
@@ -499,12 +495,7 @@ cpb.onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText('nehal
  cpb.classList.toggle('ok',ok);cpb.title=ok?'Copied':'Select the email and copy it';cpb.innerHTML=ok?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':cpi;
  setTimeout(()=>{cpb.classList.remove('ok');cpb.innerHTML=cpi;cpb.title='Copy email'},1800)};
 
-/* neon glow follows the cursor in each band */
-const fine=matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
-if(fine){const st=new Map();
- document.addEventListener('pointermove',e=>{const el=e.target.closest('.band,.ch');if(!el)return;const gl=el.querySelector(':scope>.glow');if(!gl)return;const r=el.getBoundingClientRect();st.set(gl,{x:e.clientX-r.left,y:e.clientY-r.top})});
- const cur=new Map();const tick=()=>{st.forEach((t,gl)=>{const c=cur.get(gl)||{...t};c.x+=(t.x-c.x)*.12;c.y+=(t.y-c.y)*.12;cur.set(gl,c);gl.style.transform=`translate(${c.x}px,${c.y}px)`});requestAnimationFrame(tick)};tick();
- const css=document.createElement('style');css.textContent='.ch:hover>.glow{opacity:.8}';document.head.appendChild(css)}
+
 
 /* experience timeline fills while scrolling; steps light up */
 const tl=document.getElementById('tl'),fill=document.getElementById('fill');
@@ -550,6 +541,15 @@ const route=()=>{const h=location.hash.slice(1);const cs=['roms','ride-easy'].in
  onScroll();updProg()};
 addEventListener('hashchange',route);route();
 }
+
+/* nav: hide while scrolling down, show again on scroll up */
+{const nav=document.querySelector('.nav');let ly=scrollY,tk=false;
+ const upd=()=>{tk=false;const y=Math.max(0,scrollY),d=y-ly;
+  if(y<80){nav.classList.remove('hide')}
+  else if(d>6){nav.classList.add('hide');ly=y}
+  else if(d<-6){nav.classList.remove('hide');ly=y}
+  if(Math.abs(d)>6||y<80)ly=y};
+ addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true})}
 </script>
 </body>
 </html>
