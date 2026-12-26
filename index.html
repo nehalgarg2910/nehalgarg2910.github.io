@@ -202,7 +202,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offse
   <div class="head"><h2>Selected<br>work</h2><p class="mute">Two in-depth case studies, told the way the problems actually unfolded.</p></div>
   <a class="feat" href="#roms">
     <div class="pic"><video src="assets/collage.mp4" autoplay muted loop playsinline poster="assets/roms-hero.jpg"></video></div>
-    <div><span class="n">01 · Live product</span><h3>Designed 30+ modules for 500+ mine operators</h3><p>ROMS, a Real-time Operations Management System built for people who work with gloves on, in sunlight, with little time. Now they log their day in an app, not on paper.</p><span class="go">Read case study →</span></div>
+    <div><span class="n">01 · Live product</span><h3>Designed 30+ features for 500+ mine operators</h3><p>ROMS, a Real-time Operations Management System built for people who work with gloves on, in sunlight, with little time. Now they log their day in an app, not on paper.</p><span class="go">Read case study →</span></div>
   </a>
   <a class="feat" href="#ride-easy">
     <div class="pic duo-pic" style="background:#1f1f2b"><div class="duo" role="img" aria-label="Ride Easy app screens"><b class="l"></b><b class="r"></b></div></div>
@@ -317,6 +317,7 @@ body.cs-open .nav .btn{background:#fff;color:#0b0b0c}
 .trio>div{border:1px solid #26262b;padding:24px}
 .trio b{display:block;font-family:"Inter Tight",sans-serif;font-weight:500;font-size:20px;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:10px;color:#fff}
 .trio p{color:#9a9aa3;font-size:15px;margin:0}
+.trio.five{grid-template-columns:repeat(6,minmax(0,1fr))}.trio.five>div{grid-column:span 2}.trio.five>div:nth-child(n+4){grid-column:span 3}
 .ps{display:grid;gap:10px;margin-top:20px}
 .ps>div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;font-size:16px}
 .ps span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#b79cff;padding-top:4px}
@@ -329,7 +330,7 @@ body.cs-open .nav .btn{background:#fff;color:#0b0b0c}
 .next{display:flex;justify-content:space-between;align-items:center;gap:20px;text-decoration:none;padding:56px max(4vw,20px);border-top:1px solid #26262b}
 .next h3{font-size:clamp(36px,6vw,88px);letter-spacing:-.04em}
 .next:hover h3{color:#b79cff}
-@media(max-width:820px){.split,.trio,.gal2{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 0}.ch{min-height:auto}}
+@media(max-width:820px){.split,.trio,.trio.five,.gal2{grid-template-columns:1fr}.trio.five>div,.trio.five>div:nth-child(n+4){grid-column:auto}.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 0}.ch{min-height:auto}}
 </style>
 
 <article class="cs" id="roms">
@@ -354,15 +355,19 @@ body.cs-open .nav .btn{background:#fff;color:#0b0b0c}
     <ol class="steps" data-steps><li>During a shift, a machine breaks down. The operator tells a supervisor in person, and nothing is written down.</li><li>At the end of the shift, the operator fills in a paper timesheet by hand.</li><li>At the end of the week, supervisors collect the paper forms from site.</li><li>Office staff type everything in again, so managers only see the data days later.</li></ol>
   </div></section>
   <section class="ch"><div class="wrap">
-    <h2 class="mid">Who I designed for, and what they deal with.</h2>
-    <div class="trio">
-      <div><b>Gloves on</b><p>One free hand, heavy gloves, bright sun. So: large thumb-sized buttons and high-contrast UI (WCAG).</p></div>
-      <div><b>Mixed literacy</b><p>Some users struggle to read module names. So: a colour for every module, recognised at a glance.</p></div>
-      <div><b>No time</b><p>Work can't stop for an app. So: audio-to-text input and flows that finish in a few taps.</p></div>
+    <h2 class="mid">Who I designed for.</h2>
+    <p class="lead" style="max-width:62ch;margin-top:16px">A mine site runs on five kinds of people. Each one loses time in a different place.</p>
+    <div class="trio five">
+      <div><b>Operators</b><p>They work in heavy gloves, in bright sun, with one free hand. At the end of a shift, tired, they fill in a paper timesheet. Some find reading difficult.</p></div>
+      <div><b>Supervisors</b><p>They look after their whole team's attendance, leave and safety checks. They collect paper all week, and if something goes missing, they are the ones asked about it.</p></div>
+      <div><b>Managers</b><p>They need to know what is happening today, but the data reaches them days later. They end up deciding on old information.</p></div>
+      <div><b>Office staff</b><p>They re-type paper forms that arrive from site. It is slow work, and every re-typed line can introduce a mistake.</p></div>
+      <div><b>Maintenance technicians</b><p>They hear about a broken machine by word of mouth. The news is often late and missing details.</p></div>
     </div>
   </div></section>
   <section class="ch"><div class="wrap">
-    <h2 class="mid">Seven of the 30+ modules I designed.</h2>
+    <h2 class="mid">Seven of the 30+ features I designed.</h2>
+    <p class="lead" style="max-width:62ch;margin-top:16px">Each feature is one part of the app, such as timesheets, leave or defect reports.</p>
     <div class="mtabs" role="tablist" id="mtabs"></div>
     <div class="split" id="mpanel" style="align-items:start"></div>
   </div></section>
