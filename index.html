@@ -152,7 +152,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offse
     </div>
     <div class="board rise" style="--i:1">
       <div class="lay" style="--d:6">
-        <div class="cx k1"><div class="bar"><i></i><i></i><i></i></div><img src="assets/roms-hero.jpg" alt="" loading="eager"><span class="tag">ROMS</span></div>
+        <div class="cx k1"><div class="bar"><i></i><i></i><i></i></div><img src="assets/roms-hero.jpg?v=4" alt="" loading="eager"><span class="tag">ROMS</span></div>
         <div class="cx k2"><div class="bar"><i></i><i></i><i></i></div><img src="assets/aurora.jpg" alt="" loading="eager"><span class="tag">Aurora50</span></div>
         <div class="cx k3"><img src="assets/re-hero-300.png" srcset="assets/re-hero-300.png 1x,assets/re-hero.png 2x" alt="" loading="eager"></div>
       </div>
@@ -201,7 +201,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offse
 <section class="band dark" id="work"><div class="wrap">
   <div class="head"><h2>Selected<br>work</h2><p class="mute">Two in-depth case studies, told the way the problems actually unfolded.</p></div>
   <a class="feat" href="#roms">
-    <div class="pic"><video src="assets/collage.mp4" autoplay muted loop playsinline poster="assets/roms-hero.jpg"></video></div>
+    <div class="pic"><video src="assets/collage.mp4" autoplay muted loop playsinline poster="assets/roms-hero.jpg?v=4"></video></div>
     <div><span class="n">01 · Live product</span><h3>Designed 30+ features for 500+ mine operators</h3><p>ROMS, a Real-time Operations Management System built for people who work with gloves on, in sunlight, with little time. Now they log their day in an app, not on paper.</p><span class="go">Read case study →</span></div>
   </a>
   <a class="feat" href="#ride-easy">
@@ -381,8 +381,8 @@ body.cs-open .nav .btn{background:#fff;color:#0b0b0c}
     <div class="gal2">
       <img class="f" src="assets/logo-formula.jpg" alt="Letter r plus steering wheel equals logo">
       <img src="assets/logo-grid.jpg" alt="Logo construction grid"><img src="assets/logo-helmet.jpg" alt="Logo on a hard hat">
-      <img class="f" src="assets/roms-posters.webp" alt="Launch posters">
-      <img src="assets/roms-guide.webp" alt="Printed user guide"><img src="assets/logo-splash.jpg" alt="Splash screen">
+      <img class="f" src="assets/roms-posters.webp?v=4" alt="Launch posters">
+      <img src="assets/roms-guide.webp?v=4" alt="Printed user guide"><img src="assets/logo-splash.jpg" alt="Splash screen">
     </div>
   </div></section>
   <a class="next" href="#ride-easy"><span class="lbl">Next case study</span><h3>Ride Easy →</h3></a>
@@ -495,7 +495,7 @@ const mods=[
 const mt=document.getElementById('mtabs'),mp=document.getElementById('mpanel');
 mt.innerHTML=mods.map((m,i)=>`<button type="button" role="tab" aria-selected="${!i}">${esc(m[0])}</button>`).join('');
 const showMod=i=>{[...mt.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));const m=mods[i];
- mp.innerHTML=`<div class="shot" style="max-height:560px">${m[4]?`<video src="assets/${m[4]}.mp4" autoplay muted loop playsinline></video>`:`<img src="assets/${m[3]}.${ext(m[3])}" alt="${esc(m[0])} screens" style="object-position:top">`}</div><div><h3 style="margin-bottom:22px">${esc(m[0])}</h3><div class="ps"><div><span>Problem</span>${esc(m[1])}</div><div><span>Solution</span>${esc(m[2])}</div></div></div>`};
+ mp.innerHTML=`<div class="shot" style="max-height:560px">${m[4]?`<video src="assets/${m[4]}.mp4" autoplay muted loop playsinline></video>`:`<img src="assets/${m[3]}.${ext(m[3])}?v=4" alt="${esc(m[0])} screens" style="object-position:top">`}</div><div><h3 style="margin-bottom:22px">${esc(m[0])}</h3><div class="ps"><div><span>Problem</span>${esc(m[1])}</div><div><span>Solution</span>${esc(m[2])}</div></div></div>`};
 mt.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showMod([...mt.children].indexOf(b))});showMod(0);
 
 const qa=[['Seats','Buses are crowded; finding a seat is rare.','Seat booking in advance'],['Timing','Unpredictable travel times wreck the day.','Live tracking and arrival alerts'],['Payment','Cash is a hassle.','In-app wallet'],['Budget','Daily travel must stay affordable.','Clear fares and passes'],['Schedule','One fixed bus doesn\'t fit everyone.','Several departure times'],['Safety','Women feel unsafe in the evening.','Panic button and trip sharing'],['Lost items','Things left on buses never come back.','Lost and Found']];
