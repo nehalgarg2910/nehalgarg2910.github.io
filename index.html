@@ -201,7 +201,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offse
 <section class="band dark" id="work"><div class="wrap">
   <div class="head"><h2>Selected<br>work</h2><p class="mute">Two in-depth case studies, told the way the problems actually unfolded.</p></div>
   <a class="feat" href="#roms">
-    <div class="pic"><video src="assets/collage.mp4" autoplay muted loop playsinline poster="assets/roms-hero.jpg?v=4"></video></div>
+    <div class="pic"><video src="assets/collage.mp4?v=4" autoplay muted loop playsinline poster="assets/roms-hero.jpg?v=4"></video></div>
     <div><span class="n">01 · Live product</span><h3>Designed 30+ features for 500+ mine operators</h3><p>ROMS, a Real-time Operations Management System built for people who work with gloves on, in sunlight, with little time. Now they log their day in an app, not on paper.</p><span class="go">Read case study →</span></div>
   </a>
   <a class="feat" href="#ride-easy">
@@ -373,7 +373,7 @@ body.cs-open .nav .btn{background:#fff;color:#0b0b0c}
   </div></section>
   <section class="ch"><div class="wrap split">
     <div><h2 class="big" style="font-size:clamp(36px,5vw,72px)">500+ operators, <em>zero paper.</em></h2><p class="lead">Live data now reaches managers the same day. Supervisors approve leave, timesheets and safety checks from their phone, and maintenance hears about defects in minutes.</p></div>
-    <div class="shot"><video src="assets/sync.mp4" autoplay muted loop playsinline></video></div>
+    <div class="shot"><video src="assets/sync.mp4?v=4" autoplay muted loop playsinline></video></div>
   </div></section>
   <section class="ch" id="roms-brand"><div class="wrap">
     <h2 class="mid">I also gave it a face: logo, posters and a printed guide.</h2>
@@ -495,7 +495,7 @@ const mods=[
 const mt=document.getElementById('mtabs'),mp=document.getElementById('mpanel');
 mt.innerHTML=mods.map((m,i)=>`<button type="button" role="tab" aria-selected="${!i}">${esc(m[0])}</button>`).join('');
 const showMod=i=>{[...mt.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));const m=mods[i];
- mp.innerHTML=`<div class="shot" style="max-height:560px">${m[4]?`<video src="assets/${m[4]}.mp4" autoplay muted loop playsinline></video>`:`<img src="assets/${m[3]}.${ext(m[3])}?v=4" alt="${esc(m[0])} screens" style="object-position:top">`}</div><div><h3 style="margin-bottom:22px">${esc(m[0])}</h3><div class="ps"><div><span>Problem</span>${esc(m[1])}</div><div><span>Solution</span>${esc(m[2])}</div></div></div>`};
+ mp.innerHTML=`<div class="shot" style="max-height:560px">${m[4]?`<video src="assets/${m[4]}.mp4?v=4" autoplay muted loop playsinline></video>`:`<img src="assets/${m[3]}.${ext(m[3])}?v=4" alt="${esc(m[0])} screens" style="object-position:top">`}</div><div><h3 style="margin-bottom:22px">${esc(m[0])}</h3><div class="ps"><div><span>Problem</span>${esc(m[1])}</div><div><span>Solution</span>${esc(m[2])}</div></div></div>`};
 mt.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showMod([...mt.children].indexOf(b))});showMod(0);
 
 const qa=[['Seats','Buses are crowded; finding a seat is rare.','Seat booking in advance'],['Timing','Unpredictable travel times wreck the day.','Live tracking and arrival alerts'],['Payment','Cash is a hassle.','In-app wallet'],['Budget','Daily travel must stay affordable.','Clear fares and passes'],['Schedule','One fixed bus doesn\'t fit everyone.','Several departure times'],['Safety','Women feel unsafe in the evening.','Panic button and trip sharing'],['Lost items','Things left on buses never come back.','Lost and Found']];
